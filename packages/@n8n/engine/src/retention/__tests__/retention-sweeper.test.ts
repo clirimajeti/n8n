@@ -29,6 +29,10 @@ function makeExecutionStore(): ExecutionStore {
 		loadLiveSubExecutionIds: vi.fn(),
 		findPrunableExecutions: vi.fn().mockResolvedValue([]),
 		deleteEndedExecutions: vi.fn(async (ids: string[]) => ids.length),
+		loadErrorWorkflowState: vi.fn(),
+		findDueErrorWorkflows: vi.fn(),
+		deferErrorWorkflow: vi.fn(),
+		clearErrorWorkflowDue: vi.fn(),
 	};
 }
 
