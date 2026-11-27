@@ -59,6 +59,7 @@ const props = withDefaults(
 		effectiveSessionId?: string;
 		newSession?: boolean;
 		initialPrompt?: AgentPreviewPrompt;
+		scheduleTestDisabledReason?: string;
 		canSendToAssistant?: boolean;
 		dismissedFixToolCallIds?: string[];
 		canDeleteSession?: boolean;
@@ -343,6 +344,7 @@ defineExpose({ clearBudgetStops });
 				:effective-session-id="props.effectiveSessionId"
 				:new-session="props.newSession"
 				:initial-prompt="props.initialPrompt"
+				:schedule-test-disabled-reason="props.scheduleTestDisabledReason"
 				:can-send-to-assistant="props.canSendToAssistant"
 				:dismissed-fix-tool-call-ids="props.dismissedFixToolCallIds"
 				:before-send="props.beforeSend"
