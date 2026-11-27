@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AgentConfigValidationIssue } from '@n8n/api-types';
 import { inject, ref, useTemplateRef, watch } from 'vue';
 
 import { deriveAgentStatus } from '../composables/agentTelemetry.utils';
@@ -29,6 +30,7 @@ const props = withDefaults(
 		newSession?: boolean;
 		initialPrompt?: AgentPreviewPrompt;
 		scheduleTestDisabledReason?: string;
+		scheduleTestValidationIssues?: AgentConfigValidationIssue[];
 		placeholder?: string;
 		composerHeight?: string;
 		canSendToAssistant?: boolean;
@@ -123,6 +125,7 @@ defineExpose({ focusInput, getConversationMarkdown, clearBudgetStops });
 				:budget-cards="budgetCards"
 				:increase-budget="increaseBudget"
 				:schedule-test-disabled-reason="scheduleTestDisabledReason"
+				:schedule-test-validation-issues="scheduleTestValidationIssues"
 				@continue-loaded="emit('continue-loaded', $event)"
 				@usage-updated="emit('usage-updated', $event)"
 				@session-created="emit('session-created', $event)"

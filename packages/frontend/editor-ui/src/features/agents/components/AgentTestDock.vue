@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AgentConfigValidationIssue } from '@n8n/api-types';
 import { N8nIconButton, N8nTooltip, TOOLTIP_DELAY_MS } from '@n8n/design-system';
 import { useI18n } from '@n8n/i18n';
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
@@ -60,6 +61,7 @@ const props = withDefaults(
 		newSession?: boolean;
 		initialPrompt?: AgentPreviewPrompt;
 		scheduleTestDisabledReason?: string;
+		scheduleTestValidationIssues?: AgentConfigValidationIssue[];
 		canSendToAssistant?: boolean;
 		dismissedFixToolCallIds?: string[];
 		canDeleteSession?: boolean;
@@ -345,6 +347,7 @@ defineExpose({ clearBudgetStops });
 				:new-session="props.newSession"
 				:initial-prompt="props.initialPrompt"
 				:schedule-test-disabled-reason="props.scheduleTestDisabledReason"
+				:schedule-test-validation-issues="props.scheduleTestValidationIssues"
 				:can-send-to-assistant="props.canSendToAssistant"
 				:dismissed-fix-tool-call-ids="props.dismissedFixToolCallIds"
 				:before-send="props.beforeSend"
